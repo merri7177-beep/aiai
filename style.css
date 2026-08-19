@@ -1,0 +1,252 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Pretendard:wght@300;400;600;700&display=swap');
+
+:root {
+  --neon-cyan: #06b6d4;
+  --neon-purple: #a855f7;
+  --neon-magenta: #ec4899;
+  --bg-dark: #030712;
+  --panel-bg: rgba(17, 24, 39, 0.7);
+}
+
+body {
+  font-family: 'Pretendard', sans-serif;
+  background-color: var(--bg-dark);
+  color: #f3f4f6;
+  overflow-x: hidden;
+  position: relative;
+  min-height: 100vh;
+}
+
+.tech-font {
+  font-family: 'Orbitron', sans-serif;
+}
+
+/* Background Cyber Grid */
+.cyber-bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -2;
+  background-color: #030712;
+  background-image: 
+    radial-gradient(circle at 50% 10%, rgba(168, 85, 247, 0.18), transparent 50%),
+    radial-gradient(circle at 90% 80%, rgba(6, 182, 212, 0.15), transparent 50%),
+    radial-gradient(circle at 10% 70%, rgba(236, 72, 153, 0.1), transparent 45%);
+}
+
+.cyber-grid {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  background-image: 
+    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 40px 40px;
+  opacity: 0.8;
+  transform: perspective(500px) rotateX(25deg) translateY(-100px) translateZ(-150px);
+  transform-origin: top center;
+  animation: grid-scroll 240s linear infinite;
+}
+
+@media (max-width: 768px) {
+  .cyber-grid {
+    transform: none;
+    background-size: 30px 30px;
+    opacity: 0.4;
+  }
+}
+
+@keyframes grid-scroll {
+  0% {
+    background-position: 0 0;
+  }
+  100% {
+    background-position: 0 4000px;
+  }
+}
+
+/* Glassmorphism Cards */
+.glass-panel {
+  background: var(--panel-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 1rem;
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.glass-panel:hover {
+  border-color: rgba(6, 182, 212, 0.3);
+  box-shadow: 
+    0 10px 40px 0 rgba(0, 0, 0, 0.45),
+    0 0 15px rgba(6, 182, 212, 0.2);
+}
+
+/* Hover & Interactive movements */
+.hover-move {
+  transition: transform 0.3s cubic-bezier(0.25, 1, 0.5, 1), box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.hover-move:hover {
+  transform: translateY(-6px) scale(1.02);
+  border-color: rgba(168, 85, 247, 0.4);
+  box-shadow: 
+    0 20px 30px rgba(0, 0, 0, 0.5),
+    0 0 25px rgba(168, 85, 247, 0.25);
+  cursor: pointer;
+}
+
+.hover-btn {
+  transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.hover-btn:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 15px var(--neon-cyan);
+}
+
+.hover-btn:active {
+  transform: scale(0.95);
+}
+
+.hover-nav-item {
+  position: relative;
+  transition: all 0.3s ease;
+}
+
+.hover-nav-item::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: linear-gradient(to right, var(--neon-cyan), var(--neon-purple));
+  transition: width 0.3s ease;
+}
+
+.hover-nav-item:hover::after {
+  width: 100%;
+}
+
+.hover-nav-item:hover {
+  color: var(--neon-cyan);
+  transform: translateY(-2px);
+}
+
+/* Rank Tag Styling */
+.rank-badge {
+  background: linear-gradient(135deg, var(--neon-cyan), var(--neon-purple));
+  text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+  box-shadow: 0 0 10px rgba(6, 182, 212, 0.4);
+}
+
+/* Neon Text */
+.neon-text-cyan {
+  text-shadow: 0 0 8px rgba(6, 182, 212, 0.5), 0 0 20px rgba(6, 182, 212, 0.3);
+}
+
+.neon-text-purple {
+  text-shadow: 0 0 8px rgba(168, 85, 247, 0.5), 0 0 20px rgba(168, 85, 247, 0.3);
+}
+
+.neon-border-cyan {
+  box-shadow: 0 0 10px rgba(6, 182, 212, 0.3), inset 0 0 10px rgba(6, 182, 212, 0.1);
+}
+
+/* Modal Animations */
+.modal-overlay {
+  background: rgba(3, 7, 18, 0.8);
+  backdrop-filter: blur(8px);
+  transition: opacity 0.3s ease;
+}
+
+.modal-content {
+  transform: scale(0.9) translateY(20px);
+  opacity: 0;
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.4s ease;
+}
+
+.modal-active .modal-content {
+  transform: scale(1) translateY(0);
+  opacity: 1;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-dark);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1f2937;
+  border-radius: 4px;
+  border: 2px solid var(--bg-dark);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--neon-cyan);
+}
+
+/* Guestbook specific custom input focus styling */
+.tech-input {
+  background: rgba(17, 24, 39, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #fff;
+  transition: all 0.3s ease;
+}
+
+.tech-input:focus {
+  outline: none;
+  border-color: var(--neon-cyan);
+  box-shadow: 0 0 10px rgba(6, 182, 212, 0.4);
+  background: rgba(17, 24, 39, 0.9);
+}
+
+/* Particle Canvas overlay */
+#particle-canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* Decorative grid card style */
+.grid-item-container {
+  perspective: 1000px;
+}
+
+.sparkle-btn {
+  position: relative;
+  overflow: hidden;
+}
+
+.sparkle-btn::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+  transform: rotate(45deg);
+  transition: 0.5s;
+  pointer-events: none;
+}
+
+.sparkle-btn:hover::before {
+  left: 120%;
+}
